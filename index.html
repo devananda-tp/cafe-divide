@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brew &amp; Coffee</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
+  <section class="top-drawer" id="customize-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer-inner">
+      <div class="drawer-header">
+        <h2 class="drawer-title" id="drawer-title">Customize Item</h2>
+        <button type="button" class="drawer-close" id="drawer-close-btn">Close</button>
+      </div>
+      <form id="customize-form">
+        <div class="drawer-fields" id="drawer-fields"></div>
+        <div class="drawer-actions">
+          <button type="button" class="drawer-cancel-btn" id="drawer-cancel-btn">Cancel</button>
+          <button type="submit" class="drawer-submit-btn">Add to Order</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <div class="modal-backdrop" id="payment-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="payment-modal-title">
+    <div class="payment-modal">
+      <div class="drawer-header">
+        <h2 class="drawer-title" id="payment-modal-title">Select Payment Option</h2>
+        <button type="button" class="drawer-close" id="payment-close-btn">Close</button>
+      </div>
+      <p class="payment-summary">Amount Payable: <strong id="payment-payable-amount">Rs 0.00</strong></p>
+      <form id="payment-form">
+        <div class="payment-options">
+          <label class="payment-option">
+            <input type="radio" name="paymentMethod" value="UPI" checked>
+            <span>UPI (GPay / PhonePe / Paytm)</span>
+          </label>
+          <label class="payment-option">
+            <input type="radio" name="paymentMethod" value="Credit / Debit Card">
+            <span>Credit / Debit Card</span>
+          </label>
+          <label class="payment-option">
+            <input type="radio" name="paymentMethod" value="Net Banking">
+            <span>Net Banking</span>
+          </label>
+          <label class="payment-option">
+            <input type="radio" name="paymentMethod" value="Cash">
+            <span>Cash at Counter</span>
+          </label>
+        </div>
+        <div class="drawer-actions">
+          <button type="button" class="drawer-cancel-btn" id="payment-cancel-btn">Cancel</button>
+          <button type="submit" class="drawer-submit-btn">Confirm Payment</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <main class="container">
+    <div class="page-layout">
+      <div class="menu-section">
+        <header class="cafe-header">
+          <div class="brand-row">
+            <div class="brand-logo" aria-hidden="true">☕</div>
+            <h1 class="brand-heading">brew &amp; coffee</h1>
+          </div>
+          <p class="brand-tagline">Handcrafted brews and warm bites made fresh every day.</p>
+        </header>
+
+        <section class="search-wrapper" aria-label="Search menu">
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="Search coffee, drinks, or bites..."
+            aria-label="Search menu items"
+          >
+        </section>
+
+        <section class="menu-grid" id="menu-grid" aria-label="Menu items">
+          <article class="food-card" data-name="caramel macchiato">
+            <div class="food-icon" aria-hidden="true">🥤</div>
+            <h2 class="food-name">Caramel Macchiato</h2>
+            <p class="food-price">Rs 230</p>
+            <button type="button" class="customize-btn" data-item="Caramel Macchiato" data-price="230">Customize</button>
+          </article>
+
+          <article class="food-card" data-name="macha coffee">
+            <div class="food-icon" aria-hidden="true">🍵</div>
+            <h2 class="food-name">Macha Coffee</h2>
+            <p class="food-price">Rs 340</p>
+            <button type="button" class="customize-btn" data-item="Macha Coffee" data-price="340">Customize</button>
+          </article>
+
+          <article class="food-card" data-name="strawberry milk">
+            <div class="food-icon" aria-hidden="true">🍓</div>
+            <h2 class="food-name">Strawberry Milk</h2>
+            <p class="food-price">Rs 240</p>
+            <button type="button" class="customize-btn" data-item="Strawberry Milk" data-price="240">Customize</button>
+          </article>
+
+          <article class="food-card" data-name="latte">
+            <div class="food-icon" aria-hidden="true">☕</div>
+            <h2 class="food-name">Latte</h2>
+            <p class="food-price">Rs 150</p>
+            <button type="button" class="customize-btn" data-item="Latte" data-price="150">Customize</button>
+          </article>
+
+          <article class="food-card" data-name="french toast">
+            <div class="food-icon" aria-hidden="true">🍞</div>
+            <h2 class="food-name">French Toast</h2>
+            <p class="food-price">Rs 300</p>
+            <button type="button" class="customize-btn" data-item="French Toast" data-price="300">Customize</button>
+          </article>
+
+          <article class="food-card" data-name="garlic bread">
+            <div class="food-icon" aria-hidden="true">🥖</div>
+            <h2 class="food-name">Garlic Bread</h2>
+            <p class="food-price">Rs 200</p>
+            <button type="button" class="customize-btn" data-item="Garlic Bread" data-price="200">Customize</button>
+          </article>
+
+          <p class="no-results" id="no-results">No items match your search.</p>
+        </section>
+      </div>
+
+      <aside class="order-panel" aria-label="Order and bill session">
+        <div class="print-only-header">
+          <h2>brew &amp; coffee — Official Bill</h2>
+          <p id="print-payment-line">Payment Method: Pending</p>
+          <p id="print-meta-line"></p>
+        </div>
+
+        <h2 class="order-heading">Order &amp; Bill Session</h2>
+
+        <table class="bill-table" aria-label="Selected order items">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Qty</th>
+              <th>Price</th>
+              <th>Total</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="order-items-body">
+            <tr>
+              <td colspan="5" class="empty-order">No items selected yet.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="bill-summary">
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span id="subtotal-amount">Rs 0.00</span>
+          </div>
+          <div class="summary-row">
+            <span>GST (5%)</span>
+            <span id="gst-amount">Rs 0.00</span>
+          </div>
+          <div class="summary-row total-row">
+            <span>Total Price</span>
+            <span id="grand-total-amount">Rs 0.00</span>
+          </div>
+          <div class="summary-row discount-row" id="discount-row" style="display: none;">
+            <span id="discount-label">Promo Discount</span>
+            <span id="discount-amount">-Rs 0.00</span>
+          </div>
+          <div class="summary-row final-total-row">
+            <span>Discounted Total</span>
+            <span id="discounted-total-amount">Rs 0.00</span>
+          </div>
+        </div>
+
+        <div class="promo-section">
+          <label for="promo-input" class="promo-label">Promo Code (Try: BREW10, COFFEE20, FIRST50)</label>
+          <div class="promo-controls">
+            <input type="text" id="promo-input" class="promo-input" placeholder="Enter promo code">
+            <button type="button" id="apply-promo-btn" class="promo-apply-btn">Apply</button>
+          </div>
+          <p id="promo-message" class="promo-message">No promo code applied.</p>
+        </div>
+
+        <div class="panel-actions">
+          <button type="button" id="place-order-btn" class="place-order-btn">Place Order</button>
+          <button type="button" id="print-bill-btn" class="print-bill-btn">Print Bill</button>
+        </div>
+
+        <div class="paid-badge" id="paid-badge">Paid via <span id="paid-method-text">-</span></div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
